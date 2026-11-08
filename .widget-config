@@ -1,0 +1,58 @@
+{
+  "profiles": {
+    "main": {
+      "name": "Main",
+      "config": {
+        "accentColor": "#1DB954",
+        "bgCard": "rgba(10, 10, 15, 0.90)",
+        "textPrimary": "#ECEDF2",
+        "textSecondary": "#d0d0e1",
+        "widgetWidth": 400,
+        "artSize": 72,
+        "borderRadius": 14,
+        "padding": 14,
+        "artShape": "rounded",
+        "artGlow": false,
+        "vinylSpeed": 22,
+        "vinylSpin": false,
+        "transitionStyle": "slide",
+        "pulseEnabled": true,
+        "hideOnPause": false,
+        "layout": "standard",
+        "coverBlur": true,
+        "magicColors": false,
+        "colorMode": "dark",
+        "fontPairing": "grotesk-mono",
+        "customCss": "",
+        "waveformEnabled": false
+      }
+    },
+    "game": {
+      "name": "In Game",
+      "config": {
+        "accentColor": "#1DB954",
+        "bgCard": "rgba(10, 10, 15, 0.90)",
+        "textPrimary": "#ECEDF2",
+        "textSecondary": "#d0d0e1",
+        "widgetWidth": 380,
+        "artSize": 48,
+        "borderRadius": 10,
+        "padding": 8,
+        "artShape": "circle",
+        "artGlow": false,
+        "vinylSpeed": 22,
+        "vinylSpin": true,
+        "transitionStyle": "slide",
+        "pulseEnabled": true,
+        "hideOnPause": true,
+        "layout": "compact",
+        "coverBlur": true,
+        "magicColors": false,
+        "colorMode": "dark",
+        "fontPairing": "grotesk-mono",
+        "customCss": "",
+        "waveformEnabled": false
+      }
+    }
+  }
+}

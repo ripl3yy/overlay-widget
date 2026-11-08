@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — Now Playing Widget</title>
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+<div class="docs-layout">
+
+  <!-- ── Sidebar ───────────────────────────────────────────────────────────── -->
+  <nav class="docs-sidebar">
+    <a href="/dashboard" class="docs-back-link">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+        <path d="M8 2.5L3.5 6.5 8 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back to Dashboard
+    </a>
+
+    <div class="docs-sidebar-header">
+      <span class="logo-dot"></span>
+      <span class="logo-wordmark">Documentation</span>
+    </div>
+
+    <div class="docs-nav-section-label">Getting Started</div>
+    <a href="#overview" class="docs-nav-link">Overview</a>
+    <a href="#profiles" class="docs-nav-link">Profiles & OBS URLs</a>
+    <a href="#layouts" class="docs-nav-link">Layouts</a>
+
+    <div class="docs-nav-section-label">Customization</div>
+    <a href="#css-variables" class="docs-nav-link">CSS Variables</a>
+    <a href="#class-reference" class="docs-nav-link">Class Reference</a>
+    <a href="#css-injection" class="docs-nav-link">Custom CSS Injection</a>
+    <a href="#fonts" class="docs-nav-link">Font Pairings</a>
+
+    <div class="docs-nav-section-label">Integrations</div>
+    <a href="#songify" class="docs-nav-link">Songify Setup</a>
+    <a href="#requester" class="docs-nav-link">Requester Detection</a>
+  </nav>
+
+  <!-- ── Content ───────────────────────────────────────────────────────────── -->
+  <main class="docs-content">
+    <h1>Now Playing Widget — Documentation</h1>
+    <p class="docs-intro">
+      Everything you need to set up, customize, and extend your OBS overlay.
+      This page covers the dashboard, the widget's CSS structure, and the
+      Songify song-request integration.
+    </p>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="docs-section docs-anchor-target" id="overview">
+      <h2>Overview</h2>
+      <p>
+        The widget is a locally-hosted Spotify "Now Playing" overlay for OBS
+        Studio. A small Node.js server handles Spotify authentication and
+        serves the widget, the dashboard, and (optionally) a Songify
+        integration that shows a toast when a viewer requests a song.
+      </p>
+      <p>
+        Three pieces work together:
+      </p>
+      <ul>
+        <li><strong>The widget</strong> (<code>/widget</code>) — what OBS actually displays as a Browser Source.</li>
+        <li><strong>The dashboard</strong> (<code>/dashboard</code>) — where you customize colors, layout, behavior, and profiles.</li>
+        <li><strong>This docs page</strong> (<code>/docs</code>) — reference material for going deeper, including raw CSS.</li>
+      </ul>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="docs-section docs-anchor-target" id="profiles">
+      <h2>Profiles & OBS URLs</h2>
+      <p>
+        A <strong>profile</strong> is a complete, independent configuration —
+        its own colors, layout, behavior, and custom CSS. This lets you have
+        a larger widget for your "Starting Soon" scene and a compact one for
+        your "In Game" scene without manually swapping settings.
+      </p>
+      <p>
+        Each profile gets its own OBS Browser Source URL, shown at the top of
+        the dashboard:
+      </p>
+      <ul>
+        <li>The <code>main</code> profile uses the base URL: <code>http://localhost:3000/widget</code></li>
+        <li>Any other profile appends a query param: <code>http://localhost:3000/widget?profile=in-game</code></li>
+      </ul>
+      <div class="docs-callout">
+        <span class="docs-callout-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 5.2v.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </span>
+        <p>Add each profile as a <strong>separate Browser Source</strong> in OBS, one per scene. Switching scenes naturally switches which widget config is showing — no manual toggling needed.</p>
+      </div>
+      <p>
+        Switching profiles in the dashboard auto-saves any unsaved changes to
+        the profile you're leaving, so you never lose edits by accident.
+      </p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="docs-section docs-anchor-target" id="layouts">
+      <h2>Layouts</h2>
+      <p>
+        Layouts change the widget's actual HTML structure via CSS, not just
+        its size. Each one is built using <code>display: contents</code> on
+        the metadata wrapper, which lets its children (track name, artist,
+        progress bar) join the parent's flex or grid context directly.
+      </p>
+      <table class="docs-table">
+        <tr><th>Layout</th><th>Structure</th></tr>
+        <tr><td>standard</td><td>Circular art on the left, metadata column on the right, progress bar below the text.</td></tr>
+        <tr><td>compact</td><td>No album art. Single row: track name, separator dot, artist, progress bar inline to the right.</td></tr>
+        <tr><td>minimal</td><td>Square art, no "NOW PLAYING" label, no timestamps, thin 2px progress line.</td></tr>
+        <tr><td>wide</td><td>CSS Grid. Art spans all metadata rows vertically; progress bar spans the full width below everything, including the art.</td></tr>
+      </table>
+      <p>
+        The active layout is exposed as <code>data-layout</code> on the
+        <code>&lt;html&gt;</code> element, so custom CSS can target a specific
+        layout with a selector like <code>html[data-layout="wide"] .track-name { ... }</code>.
+      </p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="docs-section docs-anchor-target" id="css-variables">
+      <h2>CSS Variables</h2>
+      <p>
+        The dashboard's color pickers, sliders, and theme toggle all work by
+        setting CSS custom properties on <code>&lt;html&gt;</code>. These are
+        the same variables your custom CSS can read or override.
+      </p>
+      <table class="docs-table">
+        <tr><th>Variable</th><th>Controls</th></tr>
+        <tr><td>--accent</td><td>Accent color — progress fill, "NOW PLAYING" label, pulse dot, requester name.</td></tr>
+        <tr><td>--accent-glow</td><td>Soft glow color, used behind the progress bar and the song-request toast border shadow.</td></tr>
+        <tr><td>--accent-ring</td><td>Subtle ring color around album art (when glow is enabled).</td></tr>
+        <tr><td>--bg-card</td><td>Widget card background (usually a semi-transparent dark or light color).</td></tr>
+        <tr><td>--text-primary</td><td>Track name color.</td></tr>
+        <tr><td>--text-secondary</td><td>Artist name and timestamp color.</td></tr>
+        <tr><td>--text-tertiary</td><td>Idle-state placeholder text color (not exposed in the dashboard).</td></tr>
+        <tr><td>--art-size</td><td>Album art width/height in pixels.</td></tr>
+        <tr><td>--radius</td><td>Corner radius for the widget card and (in rounded mode) the album art.</td></tr>
+        <tr><td>--font-heading</td><td>Font family for track names and labels — set by the font pairing selector.</td></tr>
+        <tr><td>--font-mono-ui</td><td>Font family for timestamps — set by the font pairing selector.</td></tr>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="docs-section docs-anchor-target" id="class-reference">
+      <h2>Class Reference</h2>
+      <p>These are the class names you'll most likely want in custom CSS:</p>
+      <table class="docs-table">
+        <tr><th>Selector</th><th>What it is</th></tr>
+        <tr><td>.widget</td><td>The outer card — background, border, border-radius, width.</td></tr>
+        <tr><td>.widget-bg</td><td>The Cover Blur background layer, sits behind everything (z-index: 0).</td></tr>
+        <tr><td>.playing-state</td><td>Visible while a track is playing.</td></tr>
+        <tr><td>.idle-state</td><td>Visible when nothing is playing.</td></tr>
+        <tr><td>.album-art-container</td><td>Wraps the art image — handles shape, glow, vinyl spin animation.</td></tr>
+        <tr><td>.track-name</td><td>The song title text.</td></tr>
+        <tr><td>.artist-name</td><td>The artist text.</td></tr>
+        <tr><td>.progress-bar-track / .progress-fill</td><td>Progress bar background and the filled portion.</td></tr>
+        <tr><td>.requester-line</td><td>"Requested by @username" line — only visible when a requester is detected.</td></tr>
+        <tr><td>.request-toast</td><td>The song-request notification card that slides out from under the widget.</td></tr>
+      </table>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="docs-section docs-anchor-target" id="css-injection">
+      <h2>Custom CSS Injection</h2>
+      <p>
+        The Advanced tab has a Custom CSS box, found under its own section.
+        Anything written there is injected into the widget <strong>after</strong>
+        every other style, scoped to whichever profile it was written in.
+      </p>
+      <p>Example — italicize the track name and add a drop shadow to the card:</p>
+      <pre><code>.track-name {
+  font-style: italic;
+}
+
+.widget {
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}</code></pre>
+      <p>
+        Example — make the progress bar fully square instead of rounded:
+      </p>
+      <pre><code>.progress-bar-track,
+.progress-fill {
+  border-radius: 0;
+}</code></pre>
+      <div class="docs-callout">
+        <span class="docs-callout-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4M8 5.2v.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </span>
+        <p>Custom CSS previews live in the dashboard the same way every other control does — no need to save before checking how it looks.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="docs-section docs-anchor-target" id="fonts">
+      <h2>Font Pairings</h2>
+      <p>
+        Rather than a freeform font name field (which can produce mismatched
+        or ugly combinations), the dashboard offers a curated list of heading
+        + monospace pairings. Each pairing loads its Google Fonts stylesheet
+        on demand only when selected, so unused fonts never load.
+      </p>
+      <p>
+        The heading font is used for track names, the "NOW PLAYING" label, and
+        the artist name. The monospace font is reserved for timestamps, which
+        benefits from fixed-width digits so the numbers don't jitter as they
+        count up.
+      </p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="docs-section docs-anchor-target" id="songify">
+      <h2>Songify Setup</h2>
+      <p>
+        The song-request toast works by polling Songify's local HTTP server
+        every 4 seconds and watching its request queue for new entries.
+      </p>
+      <ol>
+        <li>In Songify, go to <strong>Settings → Web Server</strong> and make sure it's started. Note the port number shown there.</li>
+        <li>In the dashboard's Integrations section, enter that port and enable the toggle.</li>
+        <li>A green dot will appear next to "Songify" once connected.</li>
+        <li>Use the "Preview toast" button to see exactly how a notification will look without waiting for a real request.</li>
+      </ol>
+      <p>
+        Songify's queue is request-only — songs that get added by Spotify's
+        shuffle or autoplay never appear in it, so there's no risk of false
+        notifications.
+      </p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="docs-section docs-anchor-target" id="requester">
+      <h2>Requester Detection</h2>
+      <p>
+        When a viewer's request is detected in Songify's queue, the server
+        stores a mapping from that song's Spotify track ID to the requester's
+        display name. When Spotify's now-playing endpoint later reports that
+        same track ID is currently playing, the widget shows a small
+        "Requested by @username" line beneath the "NOW PLAYING" label.
+      </p>
+      <p>
+        If a song was not requested by a viewer (shuffle, manually queued,
+        etc.), the line simply never appears — it animates its height to 0
+        rather than popping in and out, so the transition stays smooth.
+      </p>
+      <p>
+        This line is automatically hidden in the Compact and Minimal layouts,
+        since neither of those shows the "NOW PLAYING" label to begin with.
+      </p>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

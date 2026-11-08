@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overlay Suite — Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+<!-- ── Top navigation (persistent across all screens) ──────────────────────── -->
+<nav class="app-nav">
+  <div class="app-nav-brand">
+    <span class="logo-dot"></span>
+    <span class="app-nav-wordmark">Overlay Suite</span>
+  </div>
+  <div class="app-nav-tabs">
+    <button class="app-tab" data-screen="hub" id="tab-hub">Home</button>
+    <button class="app-tab" data-screen="widget" id="tab-widget">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+        <circle cx="5" cy="8" r="4" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M10 4h4M10 8h4M10 12h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      Now Playing
+    </button>
+    <button class="app-tab" data-screen="alerts" id="tab-alerts">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+        <path d="M8 2a5 5 0 0 1 5 5v2l1.5 2.5H1.5L3 9V7a5 5 0 0 1 5-5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M6.5 13.5a1.5 1.5 0 0 0 3 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      Twitch Alerts
+    </button>
+  </div>
+  <a href="/docs" target="_blank" class="btn-icon" title="Documentation">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M6.2 6.3a1.8 1.8 0 1 1 2.55 2.1c-.5.3-.75.6-.75 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="8" cy="11.4" r=".75" fill="currentColor"/>
+    </svg>
+  </a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SCREEN: HUB — landing page
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div class="app-screen active" id="screen-hub">
+  <div class="hub">
+    <div class="hub-headline">
+      <h1>What are you setting up?</h1>
+      <p>Pick a section to configure, or flip between them anytime using the tabs above.</p>
+    </div>
+    <div class="hub-cards">
+      <button class="hub-card" data-go="widget">
+        <div class="hub-card-icon hub-card-icon--green">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="11" cy="16" r="8" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="11" cy="16" r="2.5" fill="currentColor" opacity=".6"/>
+            <rect x="20" y="10" width="9" height="2.5" rx="1.25" fill="currentColor" opacity=".9"/>
+            <rect x="20" y="15" width="7" height="2.5" rx="1.25" fill="currentColor" opacity=".6"/>
+            <rect x="20" y="20" width="9" height="2" rx="1" fill="currentColor" opacity=".35"/>
+          </svg>
+        </div>
+        <div class="hub-card-text">
+          <span class="hub-card-title">Now Playing</span>
+          <span class="hub-card-desc">Widget layouts, colors, Magic Colors, Songify integration, profile management</span>
+        </div>
+        <svg class="hub-card-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M5 9h8M9 5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <button class="hub-card" data-go="alerts">
+        <div class="hub-card-icon hub-card-icon--purple">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4a9 9 0 0 1 9 9v3.5l2.5 4H4.5L7 16.5V13a9 9 0 0 1 9-9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M13 26a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="23" cy="7" r="3.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="hub-card-text">
+          <span class="hub-card-title">Twitch Alerts</span>
+          <span class="hub-card-desc">Follow, sub, gift sub, bits, and raid alerts with sounds, colors, and custom messages</span>
+        </div>
+        <svg class="hub-card-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M5 9h8M9 5l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SCREEN: WIDGET — existing Now Playing dashboard
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div class="app-screen" id="screen-widget">
+<div class="layout">
+
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header>
+    <div class="header-left">
+      <div class="header-logo">
+        <span class="logo-dot"></span>
+        <span class="logo-wordmark">Now Playing</span>
+      </div>
+      <span class="logo-sep"></span>
+      <span class="header-subtitle">Widget Dashboard</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="btn-reset">Reset profile</button>
+      <button class="btn btn-primary" id="btn-save" disabled>Save changes</button>
+    </div>
+  </header>
+
+  <!-- ── Controls ────────────────────────────────────────────────────────── -->
+  <main class="controls-panel">
+
+    <!-- Profile bar -->
+    <div class="profile-bar">
+      <div class="profile-tabs" id="profile-tabs"><!-- rendered by JS --></div>
+      <button class="btn-new-profile" id="btn-new-profile">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        New profile
+      </button>
+    </div>
+
+    <div class="profile-url-row">
+      <span class="profile-url-eyebrow">OBS Browser Source URL</span>
+      <div class="profile-url-inner">
+        <code class="profile-url-value" id="profile-url"></code>
+        <button class="btn-copy-url" id="btn-copy-url">Copy</button>
+      </div>
+    </div>
+
+    <!-- ── Mode tabs: Simple / Advanced ─────────────────────────────────── -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="mode-tab-simple" data-mode="simple">Simple</button>
+      <button class="mode-tab" id="mode-tab-advanced" data-mode="advanced">Advanced</button>
+    </div>
+
+    <!-- ════ SIMPLE MODE ════ -->
+    <div class="mode-panel" id="mode-panel-simple">
+
+      <div class="section open" data-section="layout-simple">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="1" y="13" width="6" height="2" rx="1" fill="currentColor" opacity=".45"/></svg></div>
+            <span class="section-title">Layout</span>
+          </div>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body">
+          <div class="subsection-label">Layout preset</div>
+          <div class="preset-grid" id="preset-grid"><!-- rendered by JS --></div>
+        </div>
+      </div>
+
+      <div class="section open" data-section="art-simple">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="currentColor" opacity=".5"/></svg></div>
+            <span class="section-title">Album Art</span>
+          </div>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body">
+          <div class="control full">
+            <span class="control-label">Art shape</span>
+            <div class="segmented" id="art-shape-seg">
+              <button class="segmented-btn" data-val="circle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.25"/></svg>Circle</button>
+              <button class="segmented-btn" data-val="rounded"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="1.5" width="11" height="11" rx="3" stroke="currentColor" stroke-width="1.25"/></svg>Square</button>
+            </div>
+          </div>
+          <div class="control full">
+            <div class="toggle-row">
+              <div class="toggle-text"><span class="toggle-label">Album art glow</span><span class="toggle-desc">Accent-colored ring around the art</span></div>
+              <label class="toggle"><input type="checkbox" id="toggle-glow" data-key="artGlow"/><span class="toggle-track"></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section open" data-section="typography-simple">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M3 3h10M8 3v10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M5.5 13h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <span class="section-title">Typography</span>
+          </div>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body">
+          <div class="control full">
+            <span class="control-label">Font pairing</span>
+            <select class="modal-select" id="font-pairing-select"><!-- populated by JS --></select>
+            <span class="control-hint">Heading font for track names; mono font for timestamps.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section open" data-section="colors-simple">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="5" cy="5" r="2.5" fill="currentColor" opacity=".9"/><circle cx="11" cy="5" r="2.5" fill="currentColor" opacity=".55"/><circle cx="8" cy="10.5" r="2.5" fill="currentColor" opacity=".72"/></svg></div>
+            <span class="section-title">Colors</span>
+          </div>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body">
+          <div class="control full">
+            <span class="control-label">Theme</span>
+            <div class="theme-cards-row">
+              <button class="theme-card" id="theme-dark"><div class="theme-thumb"><svg viewBox="0 0 80 32" fill="none"><rect x="1" y="1" width="78" height="30" rx="3" fill="#16161F" stroke="rgba(255,255,255,.08)"/><circle cx="17" cy="16" r="8" fill="rgba(29,185,84,.18)" stroke="rgba(29,185,84,.4)" stroke-width=".75"/><circle cx="17" cy="16" r="2" fill="rgba(255,255,255,.2)"/><rect x="30" y="9" width="32" height="3" rx="1.5" fill="rgba(255,255,255,.28)"/><rect x="30" y="15" width="22" height="2.5" rx="1.25" fill="rgba(255,255,255,.13)"/><rect x="30" y="22" width="42" height="2" rx="1" fill="rgba(255,255,255,.06)"/><rect x="30" y="22" width="18" height="2" rx="1" fill="#1DB954" opacity=".7"/></svg></div><span class="theme-card-label">Dark</span></button>
+              <button class="theme-card" id="theme-light"><div class="theme-thumb"><svg viewBox="0 0 80 32" fill="none"><rect x="1" y="1" width="78" height="30" rx="3" fill="#F5F6FA" stroke="rgba(0,0,0,.09)"/><circle cx="17" cy="16" r="8" fill="rgba(29,185,84,.18)" stroke="rgba(29,185,84,.4)" stroke-width=".75"/><circle cx="17" cy="16" r="2" fill="rgba(0,0,0,.15)"/><rect x="30" y="9" width="32" height="3" rx="1.5" fill="rgba(0,0,0,.22)"/><rect x="30" y="15" width="22" height="2.5" rx="1.25" fill="rgba(0,0,0,.11)"/><rect x="30" y="22" width="42" height="2" rx="1" fill="rgba(0,0,0,.07)"/><rect x="30" y="22" width="18" height="2" rx="1" fill="#1DB954" opacity=".7"/></svg></div><span class="theme-card-label">Light</span></button>
+            </div>
+          </div>
+          <div class="control full">
+            <span class="control-label">Accent color</span>
+            <div class="color-control" data-target="accent-input"><div class="color-swatch" id="accent-swatch"></div><span class="color-value" id="accent-display"></span></div>
+            <input type="color" id="accent-input" data-key="accentColor"/>
+          </div>
+          <div class="control full">
+            <div class="toggle-row">
+              <div class="toggle-text"><span class="toggle-label">Magic Colors ✨</span><span class="toggle-desc">Pulls the most vibrant color from the album art</span></div>
+              <label class="toggle"><input type="checkbox" id="toggle-magic-colors" data-key="magicColors"/><span class="toggle-track"></span></label>
+            </div>
+          </div>
+          <div class="control full">
+            <div class="toggle-row">
+              <div class="toggle-text"><span class="toggle-label">Cover Blur</span><span class="toggle-desc">Blurred album art as the card background</span></div>
+              <label class="toggle"><input type="checkbox" id="toggle-cover-blur" data-key="coverBlur"/><span class="toggle-track"></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section open" data-section="behavior-simple">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2C4.69 2 2 4.69 2 8s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <span class="section-title">Behavior</span>
+          </div>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body">
+          <div class="control full">
+            <div class="toggle-row">
+              <div class="toggle-text"><span class="toggle-label">Hide when paused</span><span class="toggle-desc">Widget disappears instead of showing the idle placeholder</span></div>
+              <label class="toggle"><input type="checkbox" id="toggle-hide-pause" data-key="hideOnPause"/><span class="toggle-track"></span></label>
+            </div>
+          </div>
+          <div class="control full">
+            <div class="toggle-row">
+              <div class="toggle-text"><span class="toggle-label">Spin animation</span><span class="toggle-desc">Disable to keep album art static while playing</span></div>
+              <label class="toggle"><input type="checkbox" id="toggle-vinyl-spin" data-key="vinylSpin"/><span class="toggle-track"></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /mode-panel-simple -->
+
+    <!-- ════ ADVANCED MODE ════ -->
+    <div class="mode-panel" id="mode-panel-advanced" style="display:none">
+
+      <div class="section open" data-section="layout-advanced">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><rect x="1" y="13" width="6" height="2" rx="1" fill="currentColor" opacity=".45"/></svg></div>
+            <span class="section-title">Layout</span>
+          </div>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body">
+          <div class="subsection-label">Layout preset</div>
+          <div class="preset-grid" id="preset-grid-adv"><!-- rendered by JS --></div>
+          <div class="section-divider"></div>
+          <div class="subsection-label">Fine controls</div>
+          <span class="control-hint" style="margin-top:-6px">These values reflect whatever the active preset set — tweak freely.</span>
+          <div class="control full"><span class="control-label">Widget width</span><div class="range-row"><input type="range" id="range-width" data-key="widgetWidth" min="200" max="800" step="4"/><span class="range-value" id="val-width"></span></div></div>
+          <div class="control-row">
+            <div class="control"><span class="control-label">Album art size</span><div class="range-row"><input type="range" id="range-art" data-key="artSize" min="40" max="120" step="2"/><span class="range-value" id="val-art"></span></div></div>
+            <div class="control"><span class="control-label">Corner radius</span><div class="range-row"><input type="range" id="range-radius" data-key="borderRadius" min="0" max="40" step="1"/><span class="range-value" id="val-radius"></span></div></div>
+          </div>
+          <div class="control full"><span class="control-label">Inner padding</span><div class="range-row"><input type="range" id="range-padding" data-key="padding" min="4" max="40" step="1"/><span class="range-value" id="val-padding"></span></div></div>
+        </div>
+      </div>
+
+      <div class="section open" data-section="colors-advanced">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="5" cy="5" r="2.5" fill="currentColor" opacity=".9"/><circle cx="11" cy="5" r="2.5" fill="currentColor" opacity=".55"/><circle cx="8" cy="10.5" r="2.5" fill="currentColor" opacity=".72"/></svg></div>
+            <span class="section-title">Colors</span>
+          </div>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body">
+          <div class="control-row">
+            <div class="control">
+              <span class="control-label">Accent color</span>
+              <div class="color-control" data-target="accent-input-adv"><div class="color-swatch" id="accent-swatch-adv"></div><span class="color-value" id="accent-display-adv"></span></div>
+              <input type="color" id="accent-input-adv" data-key="accentColor" data-mirror="accent-input"/>
+            </div>
+            <div class="control">
+              <span class="control-label">Card background</span>
+              <div class="color-control" data-target="bg-input"><div class="color-swatch" id="bg-swatch"></div><span class="color-value" id="bg-display"></span></div>
+              <input type="color" id="bg-input" data-key="bgCard"/>
+            </div>
+          </div>
+          <div class="control-row">
+            <div class="control">
+              <span class="control-label">Primary text</span>
+              <div class="color-control" data-target="text1-input"><div class="color-swatch" id="text1-swatch"></div><span class="color-value" id="text1-display"></span></div>
+              <input type="color" id="text1-input" data-key="textPrimary"/>
+            </div>
+            <div class="control">
+              <span class="control-label">Secondary text</span>
+              <div class="color-control" data-target="text2-input"><div class="color-swatch" id="text2-swatch"></div><span class="color-value" id="text2-display"></span></div>
+              <input type="color" id="text2-input" data-key="textSecondary"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section open" data-section="anim-advanced">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><path d="M8 2.5V4M8 12v1.5M2.5 8H4M12 8h1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <span class="section-title">Animations</span>
+          </div>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body">
+          <div class="control full"><span class="control-label">Vinyl spin speed</span><div class="range-row"><input type="range" id="range-vinyl" data-key="vinylSpeed" min="5" max="120" step="1"/><span class="range-value" id="val-vinyl"></span></div><span class="control-hint">Seconds per revolution. Current rate: <span id="vinyl-rpm">–</span> rpm</span></div>
+          <div class="control full"><span class="control-label">Track transition style</span><div class="segmented" id="transition-seg"><button class="segmented-btn" data-val="slide">Slide</button><button class="segmented-btn" data-val="fade">Fade</button></div></div>
+          <div class="control full"><div class="toggle-row"><div class="toggle-text"><span class="toggle-label">Spin animation</span><span class="toggle-desc">Disable to keep album art static</span></div><label class="toggle"><input type="checkbox" id="toggle-vinyl-spin-adv" data-key="vinylSpin" data-mirror="toggle-vinyl-spin"/><span class="toggle-track"></span></label></div></div>
+          <div class="control full"><div class="toggle-row"><div class="toggle-text"><span class="toggle-label">Pulse indicator dot</span><span class="toggle-desc">Animated dot next to "NOW PLAYING"</span></div><label class="toggle"><input type="checkbox" id="toggle-pulse" data-key="pulseEnabled"/><span class="toggle-track"></span></label></div></div>
+          <div class="control full"><div class="toggle-row"><div class="toggle-text"><span class="toggle-label">Waveform animation</span><span class="toggle-desc">Bouncing bars beside the track info — follows Magic Colors when enabled</span></div><label class="toggle"><input type="checkbox" id="toggle-waveform" data-key="waveformEnabled"/><span class="toggle-track"></span></label></div></div>
+        </div>
+      </div>
+
+      <div class="section open" data-section="behavior-advanced">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2C4.69 2 2 4.69 2 8s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <span class="section-title">Behavior</span>
+          </div>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body">
+          <div class="control full"><div class="toggle-row"><div class="toggle-text"><span class="toggle-label">Hide when paused</span><span class="toggle-desc">Widget disappears instead of showing idle placeholder</span></div><label class="toggle"><input type="checkbox" id="toggle-hide-pause-adv" data-key="hideOnPause" data-mirror="toggle-hide-pause"/><span class="toggle-track"></span></label></div></div>
+        </div>
+      </div>
+
+      <div class="section" data-section="custom-css">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M5 4L2 8l3 4M11 4l3 4-3 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="section-title">Custom CSS</span>
+          </div>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="section-body">
+          <div class="control full">
+            <span class="control-label">Raw CSS injection (this profile only)</span>
+            <textarea id="custom-css-input" class="css-textarea" rows="10" placeholder=".track-name { font-style: italic; }" spellcheck="false"></textarea>
+            <span class="control-hint">Applied after all other styles. See <a href="/docs#css-injection" target="_blank">docs</a> for class names and variables.</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /mode-panel-advanced -->
+
+    <!-- ── Integrations (always visible) ────────────────────────────────── -->
+    <div class="section" data-section="integrations">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><rect x="1" y="4" width="6" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="4" width="6" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M7 8h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <span class="section-title">Integrations</span>
+        </div>
+        <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="integration-card" id="songify-card">
+          <div class="integration-header">
+            <div class="integration-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.6"/></svg></div>
+            <div class="integration-info"><span class="integration-name">Songify</span><span class="integration-desc">Show a toast when a viewer adds a song to the queue</span></div>
+            <div class="integration-status"><span class="songify-dot" id="songify-dot"></span><span class="songify-status-text" id="songify-status-text">Not connected</span></div>
+          </div>
+          <div class="integration-body">
+            <div class="control full"><div class="toggle-row"><div class="toggle-text"><span class="toggle-label">Song request notifications</span><span class="toggle-desc">Connect to Songify's local WebSocket to detect new requests</span></div><label class="toggle"><input type="checkbox" id="toggle-songify"/><span class="toggle-track"></span></label></div></div>
+            <div class="control full" id="songify-port-row"><span class="control-label">Songify WebSocket port</span><div class="port-input-row"><input type="number" id="songify-port" class="port-input" min="1025" max="65535" value="65530" placeholder="65530"/><button class="btn btn-ghost btn-sm" id="btn-songify-reconnect">Reconnect</button></div><span class="control-hint">Find this in Songify → Settings → Web Server. Make sure <strong>Start Web Server</strong> is enabled.</span></div>
+            <div class="integration-actions"><button class="btn btn-ghost btn-sm" id="btn-test-toast"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5v2M6.5 9.5v2M1.5 6.5h2M9.5 6.5h2M3.1 3.1l1.4 1.4M8.5 8.5l1.4 1.4M3.1 9.9l1.4-1.4M8.5 4.5l1.4-1.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Preview toast</button><span class="integration-hint">OBS browser source height: <strong>220px</strong></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Preview ──────────────────────────────────────────────────────────── -->
+  <aside class="preview-panel">
+    <span class="preview-label">Live preview</span>
+    <div class="preview-frame" id="preview-frame">
+      <div class="preview-corners"></div>
+      <span class="preview-output-label">OBS OUTPUT</span>
+      <iframe id="preview-iframe" class="preview-iframe" src="/widget" title="Widget preview" scrolling="no"></iframe>
+    </div>
+    <div class="preview-status">
+      <div class="status-dot-row">
+        <span class="status-dot"></span>
+        <span class="status-text">Changes preview instantly — Save pushes to OBS</span>
+      </div>
+    </div>
+  </aside>
+
+</div>
+</div><!-- /screen-widget -->
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SCREEN: ALERTS — Twitch alerts dashboard
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div class="app-screen" id="screen-alerts">
+<div class="layout alerts-layout">
+
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header>
+    <div class="header-left">
+      <div class="header-logo">
+        <span class="logo-dot logo-dot--purple"></span>
+        <span class="logo-wordmark">Twitch Alerts</span>
+      </div>
+      <span class="logo-sep"></span>
+      <span class="header-subtitle">Alert Configuration</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" id="btn-alerts-save" disabled>Save changes</button>
+    </div>
+  </header>
+
+  <!-- ── Alerts Controls ─────────────────────────────────────────────────── -->
+  <main class="controls-panel">
+
+    <!-- OBS URL -->
+    <div class="profile-url-row">
+      <span class="profile-url-eyebrow">OBS Browser Source URL — add as a 1920×1080 fullscreen layer</span>
+      <div class="profile-url-inner">
+        <code class="profile-url-value" id="alerts-obs-url">http://localhost:3000/alerts</code>
+        <button class="btn-copy-url" id="btn-copy-alerts-url">Copy</button>
+      </div>
+    </div>
+
+    <!-- Twitch connection -->
+    <div class="section open" data-section="twitch-auth">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 2h10v9l-5 3-5-3V2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 6v3M10 6v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <span class="section-title">Twitch Connection</span>
+        </div>
+        <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="section-body">
+        <div class="twitch-auth-panel" id="twitch-auth-panel">
+          <!-- Populated by JS based on auth state -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Follow alert -->
+    <div class="section open alert-section" data-alert-type="follow">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon alert-section-icon" style="background:rgba(75,156,255,.15);color:#4b9cff">🩷</div>
+          <span class="section-title">Follow Alert</span>
+        </div>
+        <div class="section-header-right">
+          <label class="toggle toggle-inline"><input type="checkbox" class="alert-enabled-toggle" data-type="follow"/><span class="toggle-track"></span></label>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="section-body alert-section-body" data-type="follow"></div>
+    </div>
+
+    <!-- Subscribe alert -->
+    <div class="section open alert-section" data-alert-type="sub">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon alert-section-icon" style="background:rgba(168,85,247,.15);color:#a855f7">⭐</div>
+          <span class="section-title">Subscribe Alert</span>
+        </div>
+        <div class="section-header-right">
+          <label class="toggle toggle-inline"><input type="checkbox" class="alert-enabled-toggle" data-type="sub"/><span class="toggle-track"></span></label>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="section-body alert-section-body" data-type="sub"></div>
+    </div>
+
+    <!-- Gift sub alert -->
+    <div class="section open alert-section" data-alert-type="giftsub">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon alert-section-icon" style="background:rgba(236,72,153,.15);color:#ec4899">🎁</div>
+          <span class="section-title">Gift Sub Alert</span>
+        </div>
+        <div class="section-header-right">
+          <label class="toggle toggle-inline"><input type="checkbox" class="alert-enabled-toggle" data-type="giftsub"/><span class="toggle-track"></span></label>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="section-body alert-section-body" data-type="giftsub"></div>
+    </div>
+
+    <!-- Bits alert -->
+    <div class="section open alert-section" data-alert-type="bits">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon alert-section-icon" style="background:rgba(245,158,11,.15);color:#f59e0b">💎</div>
+          <span class="section-title">Bits / Cheer Alert</span>
+        </div>
+        <div class="section-header-right">
+          <label class="toggle toggle-inline"><input type="checkbox" class="alert-enabled-toggle" data-type="bits"/><span class="toggle-track"></span></label>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="section-body alert-section-body" data-type="bits"></div>
+    </div>
+
+    <!-- Raid alert -->
+    <div class="section open alert-section" data-alert-type="raid">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon alert-section-icon" style="background:rgba(239,68,68,.15);color:#ef4444">🚀</div>
+          <span class="section-title">Raid Alert</span>
+        </div>
+        <div class="section-header-right">
+          <label class="toggle toggle-inline"><input type="checkbox" class="alert-enabled-toggle" data-type="raid"/><span class="toggle-track"></span></label>
+          <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="section-body alert-section-body" data-type="raid"></div>
+    </div>
+
+    <!-- Sound uploads -->
+    <div class="section" data-section="sounds">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon"><svg viewBox="0 0 16 16" fill="none"><path d="M3 6v4l2 2h2l3-3V4L7 2H5L3 6z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 6c.5.7.8 1.5.8 2.4s-.3 1.7-.8 2.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <span class="section-title">Custom Sounds</span>
+        </div>
+        <svg class="section-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="section-body">
+        <p class="control-hint" style="margin-bottom:12px">Upload MP3/WAV/OGG files to use as custom alert sounds. Once uploaded, select them from any alert's sound selector.</p>
+        <div class="sound-upload-area" id="sound-upload-area">
+          <input type="file" id="sound-file-input" accept=".mp3,.wav,.ogg,.m4a,.aac" style="display:none"/>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 16V8M8 12l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Click to upload or drag & drop</span>
+          <span class="control-hint">MP3, WAV, OGG — max 10 MB</span>
+        </div>
+        <div class="sound-file-list" id="sound-file-list"><!-- populated by JS --></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Alert Preview ────────────────────────────────────────────────────── -->
+  <aside class="preview-panel">
+    <span class="preview-label">Alert preview</span>
+    <div class="preview-frame alerts-preview-frame" id="alerts-preview-frame">
+      <div class="preview-corners"></div>
+      <span class="preview-output-label">OBS OUTPUT</span>
+      <iframe id="alerts-preview-iframe" class="preview-iframe alerts-preview-iframe" src="/alerts" title="Alerts preview" scrolling="no"></iframe>
+    </div>
+    <div class="preview-status">
+      <div class="status-dot-row">
+        <span class="status-dot"></span>
+        <span class="status-text">Alerts fire in OBS and in the preview above</span>
+      </div>
+    </div>
+  </aside>
+
+</div>
+</div><!-- /screen-alerts -->
+
+<!-- New profile modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="new-profile-modal">
+    <div class="modal-header"><span class="modal-title">New Profile</span><button class="modal-close" id="modal-close"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+    <div class="modal-body">
+      <label class="modal-label">Profile name</label>
+      <input type="text" class="modal-input" id="new-profile-name" placeholder="e.g. In Game, BRB Screen…" maxlength="32"/>
+      <label class="modal-label" style="margin-top:12px">Copy settings from</label>
+      <select class="modal-select" id="new-profile-base"><!-- populated by JS --></select>
+    </div>
+    <div class="modal-footer"><button class="btn btn-ghost" id="modal-cancel">Cancel</button><button class="btn btn-primary" id="modal-confirm">Create profile</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="dashboard.js"></script>
+</body>
+</html>

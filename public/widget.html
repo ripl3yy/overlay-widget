@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Now Playing</title>
+
+  <!-- Space Grotesk for track info, Space Mono for timestamps -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Song request notification toast ─────────────────────────────────── -->
+  <!-- position: fixed at bottom of OBS source. Slides up when a request arrives. -->
+  <!-- Set OBS browser source height to ~220px to fit both widget and toast.   -->
+  <div id="request-toast" class="request-toast">
+    <div class="toast-art-wrap">
+      <div class="toast-art-inner" id="toast-art-inner">
+        <svg class="toast-music-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+    <div class="toast-info">
+      <div class="toast-label">
+        <span class="toast-label-dot"></span>
+        SONG REQUEST
+      </div>
+      <div class="toast-track" id="toast-track">–</div>
+      <div class="toast-meta">
+        <span id="toast-artist"></span>
+        <span class="toast-sep" id="toast-sep"> · </span>
+        <span class="toast-by">by </span>
+        <span class="toast-requester-name" id="toast-requester"></span>
+      </div>
+    </div>
+    <div class="toast-countdown" id="toast-countdown"></div>
+  </div>
+
+  <div id="widget" class="widget hidden">
+
+    <!-- Blurred album art background (cover blur feature)
+         Two layers enable the crossfade: widget-bg-prev holds the old cover
+         while widget-bg fades the new one in on top. -->
+    <div class="widget-bg widget-bg--prev" id="widget-bg-prev"></div>
+    <div class="widget-bg" id="widget-bg"></div>
+    <div id="idle-state" class="idle-state">
+
+      <!-- Ghost album art circle -->
+      <div class="idle-art-wrapper">
+        <svg class="idle-music-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <!-- Ghost track info -->
+      <div class="idle-info">
+        <div class="idle-label">
+          <span class="idle-indicator"></span>
+          NOTHING PLAYING
+        </div>
+        <div class="idle-bar idle-bar--title"></div>
+        <div class="idle-bar idle-bar--artist"></div>
+        <div class="idle-progress-row">
+          <span class="idle-time">0:00</span>
+          <div class="idle-bar-track"></div>
+          <span class="idle-time">0:00</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Playing (or paused) ────────────────────────────────────────────── -->
+    <div id="playing-state" class="playing-state">
+
+      <!-- Album art — spins slowly while playing (vinyl effect) -->
+      <div class="art-wrapper">
+        <div id="album-art-container" class="album-art-container">
+          <img id="album-art" class="album-art" src="" alt="Album art" />
+        </div>
+      </div>
+
+      <!-- Track metadata + progress -->
+      <div class="track-info">
+        <div class="now-playing-label">
+          <span class="pulse-dot" id="pulse-dot"></span>
+          NOW PLAYING
+          <span class="waveform" id="waveform">
+            <span class="waveform-bar"></span>
+            <span class="waveform-bar"></span>
+            <span class="waveform-bar"></span>
+            <span class="waveform-bar"></span>
+          </span>
+        </div>
+        <div class="requester-line" id="requester-line">
+          Requested by <span class="requester-name" id="requester-name"></span>
+        </div>
+
+        <div id="track-name"  class="track-name">
+          <span class="track-name-text" id="track-name-text"></span>
+          <span class="waveform waveform-inline" id="waveform-inline">
+            <span class="waveform-bar"></span>
+            <span class="waveform-bar"></span>
+            <span class="waveform-bar"></span>
+            <span class="waveform-bar"></span>
+          </span>
+        </div>
+        <div id="artist-name" class="artist-name"></div>
+
+        <div class="progress-row">
+          <span id="time-current" class="time">0:00</span>
+          <div class="progress-bar-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <span id="time-total" class="time">0:00</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="widget.js"></script>
+</body>
+</html>

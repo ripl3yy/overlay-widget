@@ -1,0 +1,223 @@
+/* ═══════════════════════════════════════════════════════
+   Twitch Alerts Overlay — /alerts
+   Full-screen 1920×1080 OBS Browser Source.
+   Set as a layer above your scenes in OBS.
+   ═══════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Alert stage — sits bottom-center by default ─────────────────────────── */
+#alert-stage {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+  width: 560px;
+}
+
+/* ── Alert card ──────────────────────────────────────────────────────────── */
+.alert-card {
+  width: 100%;
+  background: rgba(10, 10, 15, 0.96);
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  /* colored border set via JS inline style */
+  border: 1.5px solid;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Left accent bar */
+.alert-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 5px;
+  background: var(--alert-color);
+  border-radius: 18px 0 0 18px;
+}
+
+/* Ambient inner glow matching the alert color */
+.alert-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 0% 50%, var(--alert-glow) 0%, transparent 70%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.alert-body {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px 22px 26px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Icon area ───────────────────────────────────────────────────────────── */
+.alert-icon {
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--alert-glow);
+  border: 1.5px solid var(--alert-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  line-height: 1;
+  animation: icon-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes icon-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.08); }
+}
+
+/* ── Text content ────────────────────────────────────────────────────────── */
+.alert-text { flex: 1; min-width: 0; }
+
+.alert-type-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--alert-color);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.alert-type-label::before {
+  content: '';
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--alert-color);
+  animation: dot-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes dot-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+.alert-username {
+  font-size: 26px;
+  font-weight: 800;
+  color: #ECEDF2;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Subtle shimmer on the username for extra pop */
+  background: linear-gradient(90deg, #ECEDF2 0%, #fff 50%, #ECEDF2 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: name-shimmer 3s linear infinite;
+}
+
+@keyframes name-shimmer {
+  from { background-position: 200% center; }
+  to   { background-position: -200% center; }
+}
+
+.alert-message {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Highlighted bits/viewers count within the message */
+.alert-message .highlight {
+  color: var(--alert-color);
+  font-weight: 700;
+}
+
+/* ── Countdown progress bar ──────────────────────────────────────────────── */
+.alert-countdown {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: var(--alert-color);
+  box-shadow: 0 0 8px var(--alert-color);
+  transform-origin: left center;
+  /* JS drives this via rAF */
+}
+
+/* ── Entry / exit animations ─────────────────────────────────────────────── */
+/* Spring bounce in — overshoots then settles for that "pop" feel */
+@keyframes alert-bounce-in {
+  0%   { transform: translateY(120%) scale(0.82); opacity: 0; }
+  50%  { transform: translateY(-10%) scale(1.03); opacity: 1; }
+  70%  { transform: translateY(4%)   scale(0.99); }
+  85%  { transform: translateY(-2%)  scale(1.01); }
+  100% { transform: translateY(0)    scale(1);    opacity: 1; }
+}
+
+/* Slide out to the bottom with a slight squish */
+@keyframes alert-slide-out {
+  0%   { transform: translateY(0) scale(1);    opacity: 1; }
+  20%  { transform: translateY(-5%) scale(0.98); }
+  100% { transform: translateY(120%) scale(0.85); opacity: 0; }
+}
+
+.alert-card.entering {
+  animation: alert-bounce-in 0.7s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+}
+
+.alert-card.exiting {
+  animation: alert-slide-out 0.45s ease-in forwards;
+}
+
+/* ── Particles ───────────────────────────────────────────────────────────── */
+#particle-pool { position: absolute; inset: 0; pointer-events: none; }
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: particle-burst var(--dur, 0.9s) ease-out forwards;
+}
+
+@keyframes particle-burst {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.9; }
+  100% { transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(0); opacity: 0; }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .alert-card.entering { animation: none; opacity: 1; transform: none; }
+  .alert-card.exiting  { animation: none; opacity: 0; }
+  .alert-icon          { animation: none; }
+  .alert-username      { animation: none; background: none; -webkit-text-fill-color: #ECEDF2; }
+  .particle            { display: none; }
+}

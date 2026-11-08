@@ -1,0 +1,226 @@
+/* docs.css — extends dashboard.css for the documentation page */
+@import url('/dashboard/dashboard.css');
+
+body {
+  height: auto;
+  min-height: 100vh;
+}
+
+.docs-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar nav ─────────────────────────────────────────────────────────── */
+.docs-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.docs-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.docs-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s, color 0.15s;
+  margin-bottom: 8px;
+}
+.docs-back-link:hover { background: var(--bg-hover); color: var(--text-1); }
+
+.docs-nav-link {
+  display: block;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.docs-nav-link:hover { background: var(--bg-hover); color: var(--text-1); }
+.docs-nav-link.active { background: var(--green-dim); color: var(--green); }
+
+.docs-nav-section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: 16px 12px 6px;
+}
+
+/* ── Main content ────────────────────────────────────────────────────────── */
+.docs-content {
+  flex: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 40px 100px;
+}
+
+.docs-content h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 8px;
+}
+
+.docs-content .docs-intro {
+  font-size: 14px;
+  color: var(--text-2);
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.docs-section {
+  margin-bottom: 48px;
+  padding-top: 8px;
+}
+
+.docs-section h2 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 6px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.docs-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+.docs-section p {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-2);
+  margin-bottom: 14px;
+}
+
+.docs-section p strong { color: var(--text-1); font-weight: 600; }
+
+.docs-section ul, .docs-section ol {
+  margin: 0 0 14px 0;
+  padding-left: 22px;
+}
+
+.docs-section li {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+
+.docs-section code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: var(--bg-control);
+  border: 1px solid var(--border-mid);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--green);
+}
+
+.docs-section pre {
+  background: var(--bg-control);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.docs-section pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-1);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+/* ── Variable / class reference table ───────────────────────────────────── */
+.docs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.docs-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-mid);
+}
+
+.docs-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  vertical-align: top;
+}
+
+.docs-table td:first-child {
+  font-family: var(--font-mono);
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.docs-callout {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--green-dim);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+.docs-callout-icon {
+  flex-shrink: 0;
+  color: var(--green);
+  margin-top: 1px;
+}
+
+.docs-callout p {
+  margin: 0;
+  color: var(--text-1);
+  font-size: 13px;
+}
+
+.docs-anchor-target {
+  scroll-margin-top: 24px;
+}
